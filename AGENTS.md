@@ -6,15 +6,19 @@ and every machine. Sources of truth: `docs/planning/design.md` (design), `docs/p
 
 ## Session protocol
 
-1. `git pull --rebase` before anything else.
-2. Read the last entry of `docs/planning/journal.md` and the next unchecked step in `docs/planning/plans/phase-*.md`.
-3. One branch per task, cut from `main`, named `<type>/<slug>` (for example `feat/api-health`). Never work on the
+1. Confirm the GitHub identity is the personal account `mtrifan`, and stop if any check disagrees:
+   `git config user.email` prints the `mtrifan` noreply address, `$(git config core.sshCommand) -T git@github.com`
+   greets `mtrifan`, and `gh api user --jq .login` prints `mtrifan` (set per folder by `mise.local.toml`, see
+   `docs/planning/README.md`). Never push, open or merge a pull request under another account.
+2. `git pull --rebase` before anything else.
+3. Read the last entry of `docs/planning/journal.md` and the next unchecked step in `docs/planning/plans/phase-*.md`.
+4. One branch per task, cut from `main`, named `<type>/<slug>` (for example `feat/api-health`). Never work on the
    same task from two machines at once.
-4. Test first: write the failing test, run it and see it fail for the right reason, implement, see it pass, then
+5. Test first: write the failing test, run it and see it fail for the right reason, implement, see it pass, then
    run the project's whole suite.
-5. Tick the plan checkbox in the same commit as the work it describes.
-6. Push before leaving the machine, even unfinished, as a draft pull request.
-7. At the end of every session append an entry to `docs/planning/journal.md`: date, machine and tool, what was
+6. Tick the plan checkbox in the same commit as the work it describes.
+7. Push before leaving the machine, even unfinished, as a draft pull request.
+8. At the end of every session append an entry to `docs/planning/journal.md`: date, machine and tool, what was
    done, next step, gotchas.
 
 ## Git and delivery

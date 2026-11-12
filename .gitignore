@@ -49,3 +49,6 @@ Thumbs.db
 __screenshots__/
 vitest.config.*.timestamp*
 .vitest
+
+# per-machine mise overrides (gh identity)
+mise.local.toml

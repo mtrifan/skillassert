@@ -59,3 +59,24 @@ One entry per session, newest last: date, machine and tool, what was done, next 
   switch by folder: `gh auth switch` to `mtrifan` before opening pull requests here.
 - The executing-plans ledger at `.superpowers/` is git-ignored and local to this Mac; the rulings above are the
   durable copy.
+
+## 2026-11-12 · Mac · Claude Code (Opus 5.5), short session, no plan steps
+
+**Done**
+
+- GitHub identity made per folder for gh too: git-ignored `mise.local.toml` sets `GH_TOKEN` from
+  `gh auth token --user mtrifan`, so gh is `mtrifan` in this repo and the work account elsewhere without
+  `gh auth switch`. Verified: `gh api user --jq .login` prints `mtrifan` here and the work account in a work repo.
+- `AGENTS.md` session protocol now starts with the three-way identity check (commit email, SSH, gh).
+- `docs/planning/README.md`: "Resume the build in a fresh session" with the paste-in prompt, and "GitHub identity,
+  per machine" setup; the old ticket-resume section is renamed "How to resume planning work (tickets)".
+- Deleted a stray untracked `test-vsix/` folder (a work tool's scaffold, never committed).
+
+**Next step**
+
+- Unchanged from the previous entry: confirm the Task 2 Step 1 tick and the `testMode` decision, then Task 2 Step 2.
+
+**Gotchas**
+
+- `mise.local.toml` is per machine and must be `mise trust`ed; on another machine create it again (README).
+- In agent shells gh must run through `mise exec --` to pick up `GH_TOKEN`.
